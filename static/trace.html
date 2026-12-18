@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Request Trace - MSA IT Helpdesk</title><link rel="stylesheet" href="s.css">
+<style>
+main.wide{max-width:1000px}
+.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:2}
+.bar label{display:flex;gap:6px;align-items:center}.bar input,.bar select{margin:0}.bar .sp{flex:1}
+.pill{padding:3px 10px;border-radius:99px;font-weight:600;font-size:13px;background:#e5e9ef}
+.pill.ok{background:#d8f1df;color:#146c2e}.pill.warn{background:#fdf0cc;color:#8a5a00}.pill.fail{background:#fbdcdc;color:#a11}
+.note{background:#fdf0cc;border:1px solid #ecd48a;border-radius:8px;padding:10px;margin-bottom:12px}
+details.req{background:#fff;border:1px solid #dde3ea;border-left:6px solid #9aa7b6;border-radius:8px;margin-bottom:10px}
+details.req.ok{border-left-color:#2e9d4f}details.req.warn{border-left-color:#e0a100}details.req.fail{border-left-color:#d33}
+summary{padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+summary .path{font-family:ui-monospace,monospace;font-weight:600;word-break:break-all}
+.meta{color:#5a6675;font-size:12px}.rid{font-family:ui-monospace,monospace;background:#eef2f6;padding:1px 6px;border-radius:4px}
+ol.tl{list-style:none;margin:0;padding:4px 12px 10px}
+ol.tl li{display:flex;gap:10px;padding:5px 0;border-top:1px dashed #e5e9ef}
+.ms{width:70px;flex:none;text-align:right;color:#5a6675;font:12px ui-monospace,monospace;padding-top:2px}
+.ico{width:18px;flex:none;font-weight:700}li.ok .ico{color:#2e9d4f}li.warn .ico{color:#c98a00}li.fail .ico{color:#d33}li.info .ico{color:#5a6675}
+.stg{font-size:11px;color:#5a6675;background:#eef2f6;border-radius:4px;padding:0 6px;margin-left:6px}.msg{color:#3a4654;font-size:13px}
+.an{margin:0 12px 12px;border:1px solid #ecd48a;background:#fffbea;border-radius:8px;padding:10px}.an.fail{border-color:#e5a5a5;background:#fff3f3}
+.an h4{margin:0 0 6px}.an dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.an dt{font-weight:700;white-space:nowrap}.an dd{margin:0}
+.seq{margin:0 12px 8px;font-size:13px;line-height:2}.seq span{background:#eef2f6;border-radius:4px;padding:2px 6px}.seq .w{background:#fdf0cc}.seq .f{background:#fbdcdc;font-weight:700}
+@media(max-width:600px){.ms{width:52px}.an dl{grid-template-columns:1fr}}
+</style>
+<header><b>MSA IT Helpdesk - Live Request Trace</b><nav><a href="/" target="_blank" rel="noopener">Open Helpdesk in a new tab</a></nav></header>
+<main class="wide">
+<section class="card bar"><span id="conn" class="pill">Connecting...</span><span id="count" class="meta"></span><span class="sp"></span>
+<label>Show <select id="filter"><option value="all">All requests</option><option value="writes">Changes only (POST/PUT/PATCH)</option><option value="problems">Problems only</option></select></label>
+<label><input type="checkbox" id="auto" checked> Auto-scroll</label><button id="clear" type="button">Clear visible events</button></section>
+<div id="notice" class="note" hidden></div>
+<div id="feed" aria-live="polite"></div>
+<div id="empty" class="card"></div>
+</main><script src="trace.js"></script>
